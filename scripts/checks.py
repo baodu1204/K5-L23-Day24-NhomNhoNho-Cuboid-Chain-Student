@@ -171,5 +171,47 @@ def main():
 from check_dup_B import rule_dup
 
 
+def rule_center(box, ctx):
+    # E7 candidate: robust center of sufficiently supported visible vehicles.
+    if box["occluded"] or box["cls"] not in {"Car", "Truck", "Bus"}:
+        return []
+    p = ctx.points_in_box(box)
+    p = p[p[:, 2] >= box["z"] - 0.35 * box["h"]]
+    if len(p) < 30:
+        return []
+    d = p[:, :2] - np.array([box["x"], box["y"]])
+    c, s = math.cos(box["yaw"]), math.sin(box["yaw"])
+    uv = d @ np.array([[c, -s], [s, c]])
+    low, high = np.percentile(uv, [5, 95], axis=0)
+    dims = np.array([box["l"], box["w"]])
+    if np.any(high - low < 0.4 * dims):
+        return []
+    offset = (low + high) / 2
+    return ["E7"] if np.any(np.abs(offset) > np.maximum(0.3, 0.15 * dims)) else []
+
+
+def rule_axis(box, ctx):
+    # E1 candidate: a dominant LiDAR axis differs from cuboid yaw modulo pi.
+    # Cannot distinguish front from rear (180 degrees).
+    if box["occluded"] or box["cls"] not in {"Car", "Truck", "Bus"}:
+        return []
+    p = ctx.points_in_box(box)
+    p = p[p[:, 2] >= box["z"] - 0.35 * box["h"]]
+    if len(p) < 30:
+        return []
+    xy = p[:, :2]
+    vals, vecs = np.linalg.eigh(np.cov(xy, rowvar=False))
+    if vals[-1] <= 1e-9 or vals[-1] < 3 * max(vals[0], 1e-9):
+        return []
+    axis = vecs[:, -1]
+    along = xy @ axis
+    if np.percentile(along, 95) - np.percentile(along, 5) < 1.5:
+        return []
+    heading = np.array([math.cos(box["yaw"]), math.sin(box["yaw"])])
+    angle = math.degrees(math.acos(float(np.clip(abs(axis @ heading), 0, 1))))
+    return ["E1"] if angle > 30 else []
+
+
+
 if __name__ == "__main__":
     main()
