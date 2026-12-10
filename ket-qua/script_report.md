@@ -1,8 +1,51 @@
 # Script report — Day 24 | Nhóm Nhỏ Nhỏ
 
+<!-- DAY24_UPDATE_BEGIN -->
+## Kết quả cập nhật T4 — đối chiếu audit vòng 1
+
+Nguồn: local/script_eval_r1.json và audit_log_r1.csv (47 dòng); 8 snapshot T/K1 của L1–L4. Phạm vi 50 m, chưa có xác nhận thay đổi. Các số liệu dưới đây thay thế trạng thái “chưa đo” của báo cáo lịch sử phía dưới.
+
+| Mã | Audit so được | Cờ | Khớp | Recall | Precision tối thiểu |
+| --- | --- | --- | --- | --- | --- |
+| E1 | 1 | 8 | 0 | 0.00% | 0.00% |
+| E2 | 30 | 105 | 28 | 93.33% | 26.67% |
+| E3 | 7 | 12 | 5 | 71.43% | 41.67% |
+| E4 | 0 | 0 | 0 | N/A | N/A |
+| E5 | 0 | 0 | 0 | N/A | N/A |
+| E6 | 6 | 3 | 1 | 16.67% | 33.33% |
+| E7 | 0 | 236 | 0 | N/A | 0.00% |
+| E8 | 0 | 0 | 0 | N/A | N/A |
+| Tổng | 44 | 364 | 34 | 77.27% | 9.34% |
+
+| Luật | Cờ | Khớp | Precision tối thiểu |
+| --- | --- | --- | --- |
+| R_DAY | 105 | 28 | 26.67% |
+| R_SIZE | 12 | 5 | 41.67% |
+| R_PTS | 3 | 1 | 33.33% |
+| R_DUP | 0 | 0 | N/A |
+| R_CENTER | 236 | 0 | 0.00% |
+| R_AXIS | 8 | 0 | 0.00% |
+
+- Audit ngoài mẫu: E6: 1, E5: 2. E5 không có hộp để kiểm; ID ngoài mẫu không được tính vào mẫu số recall.
+- Recall theo audit hiện tại = 34/44 = 77.27%; precision tối thiểu theo cách đo của script = 34/364 = 9.34%.
+- R_CENTER có 236 cờ nhưng audit chưa có E7. Không kết luận cờ không khớp là false positive. R_AXIS chỉ đo trục, không phân biệt quay đầu 180°. R_DUP không có cờ nên precision N/A.
+- Audit L2 có dòng nghi vấn/chưa xác minh, trong đó hộp ngoài phạm vi được ghi E6 dù chưa có mã phạm vi duyệt. Kết quả là đối chiếu nhật ký sơ bộ, không phải precision/recall trên ground truth; cần lọc và đo lại sau xác nhận.
+
+### Ca đối chiếu để reviewer mở lại
+| Snapshot | Frame | ID | Luật | Trạng thái |
+| --- | --- | --- | --- | --- |
+| r1_L1_K1.csv | s01f02 | 365 | R_DAY | Khớp audit; chưa kiểm ảnh lại |
+| r1_L1_T.csv | s01f00 | 311 | R_DAY | Khớp audit; chưa kiểm ảnh lại |
+| r1_L2_T.csv | s01f08 | 1956 | R_SIZE | Khớp audit; chưa kiểm ảnh lại |
+| r1_L1_K1.csv | s01f00 | 301 | R_CENTER | Không khớp audit; chưa xác định cờ nhầm |
+| r1_L1_K1.csv | s01f00 | 303 | R_CENTER | Không khớp audit; chưa xác định cờ nhầm |
+
+Các ví dụ khớp/không khớp không tự chứng minh TP/FP. Giữ phần kiểm thử mô phỏng cũ; chưa đủ bằng chứng ảnh để xác nhận số cờ đúng/nhầm thật.
+<!-- DAY24_UPDATE_END -->
+
 **Ngày:** 10/12/2026  
 **Phiên bản code:** `c7f84b7` (`main`)  
-**Trạng thái:** Báo cáo sơ bộ T4, chờ Script Lead (A) và Audit Lead (C) bổ sung đánh giá chính thức.
+**Trạng thái:** Đã đo trên audit hiện có; chờ A/C xác minh dữ liệu và ví dụ thực tế.
 
 ## 1. Phạm vi và phương pháp
 
@@ -32,7 +75,7 @@ Có 4/365 hộp ngoài phạm vi (1,10%). Các cờ QC không đồng nghĩa v�
 
 R_RANGE là cổng độc lập, phát hiện 4 hộp vượt 50 m. Chưa gán mã lỗi E9 khi chưa được Coach thống nhất; không gộp cờ này vào precision/recall của `checks.py`.
 
-## 3. Đánh giá theo mã lỗi — chưa đủ dữ liệu audit
+## 3. Bảng lịch sử trước khi có audit (đã được thay thế bởi kết quả cập nhật ở đầu file)
 
 | Mã | Cờ thô trên T | Lỗi audit so được (T + K1) | Cờ khớp audit | Recall | Precision tối thiểu |
 |---|---:|---|---|---|---|
@@ -88,7 +131,7 @@ R_CENTER/R_AXIS: self-test tổng 8/8 đạt. Đây là kiểm thử mô phỏng
 - R_PTS chỉ là tín hiệu thưa điểm; không tự động xóa hộp. R_DUP chỉ phát hiện chồng lấn theo ngưỡng, không chứng minh toàn bộ hộp đều không trùng khi số cờ bằng 0.
 - R_RANGE kiểm được toàn bộ CSV gốc, trong khi `checks.py` chỉ nạp hộp trong 50 m. Cần thống nhất thay đổi phạm vi và dung sai sau khi Coach duyệt, trước vòng 2.
 
-## 6. Bước hoàn tất T4
+## 6. Lệnh tái lập T4 (đã chạy; cần chạy lại khi audit được xác minh)
 
 Cần đủ 8 snapshot trước lượt kiểm (T và K1 cho L1–L4), cùng `ket-qua/audit_log_r1.csv` do C tập hợp. Không tạo snapshot giả hoặc điền audit từ cờ tự động. Chạy từ thư mục gốc repo bằng PowerShell:
 

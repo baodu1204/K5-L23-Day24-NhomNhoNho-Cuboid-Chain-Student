@@ -1,5 +1,34 @@
 # Guideline v1 — Day 24 | Nhóm Nhỏ Nhỏ
 
+<!-- DAY24_UPDATE_BEGIN -->
+## Bổ sung bằng chứng audit và changelog
+
+Audit vòng 1 có 47 dòng; E2: 30, E3: 7, E6: 7. E6 có ca nghi vấn, không tự chuyển vi phạm phạm vi thành lỗi hộp ma.
+
+| Mã | L1 | L2 | L3 | L4 | Tổng |
+| --- | --- | --- | --- | --- | --- |
+| E1 | 1 | 0 | 0 | 0 | 1 |
+| E2 | 4 | 0 | 9 | 17 | 30 |
+| E3 | 2 | 4 | 0 | 1 | 7 |
+| E4 | 0 | 0 | 0 | 0 | 0 |
+| E5 | 2 | 0 | 0 | 0 | 2 |
+| E6 | 0 | 2 | 4 | 1 | 7 |
+| E7 | 0 | 0 | 0 | 0 | 0 |
+| E8 | 0 | 0 | 0 | 0 | 0 |
+| Tổng | 9 | 6 | 13 | 19 | 47 |
+
+| CR | Rule ID | Trạng thái | Người duyệt |
+| --- | --- | --- | --- |
+| ĐX-01 | R-NNN-06 | cho_duyet | Chưa xác nhận |
+| ĐX-02 | R-NNN-07 | cho_duyet | Chưa xác nhận |
+| ĐX-03 | R-NNN-02 | cho_duyet | Chưa xác nhận |
+| ĐX-04 | R-NNN-04 | cho_duyet | Chưa xác nhận |
+
+Bổ sung đề xuất ĐX-04 (R-NNN-04): Khi bàn giao, chạy R_DAY trên 100% hộp trong phạm vi; đối chiếu mọi cờ bằng view bên và mặt đất tại vật thể; sửa khi xác nhận lệch tuyệt đối >0,3 m, nếu giữ phải ghi lý do. Không dùng đường đất ước lượng làm ground truth.
+Bằng chứng: 30/47 dòng audit E2; R_DAY khớp 28/30 dòng so được. Đây là số liệu theo audit hiện có.
+Chỉ áp dụng CR đã được Coach duyệt; chưa có thông tin xác nhận đơn khách hàng. Giữ phạm vi và dung sai v0 nếu chưa có quyết định. Bảng này cập nhật bằng chứng và danh mục CR, không tự phát hành guideline.
+<!-- DAY24_UPDATE_END -->
+
 **Phụ trách:** Doãn Thị Phương Thảo (B — Guideline Owner)  
 **Ngày:** 10/12/2026  
 **Trạng thái:** DỰ THẢO — chờ Coach duyệt CR và xác nhận đơn đổi yêu cầu.  
@@ -66,7 +95,7 @@ Không tự gán mã E9/E10 cho vi phạm phạm vi hoặc ca khác nếu nhóm 
 | ĐX-02 | R-NNN-07 | Tính r = √(x² + y²) cho toàn bộ hộp; kiểm tra trước khi loại hộp ngoài phạm vi hiện hành. Mục tiêu: 0 hộp ngoài phạm vi. | L2: 1/81 hộp ngoài 50 m; s01f08 #1958, r ≈ 52,66 m. | cho_duyet |
 | ĐX-03 | R-NNN-02 | Kiểm 100% hộp dưới 5 điểm hoặc có tâm cách gốc LiDAR không quá 1 m; phân biệt vật thật, ego và hộp ma bằng camera/LiDAR, ghi số điểm và khoảng cách. Chỉ ghi E6 khi xác nhận không có vật thật. | L2: s01f11 #1938 gần gốc LiDAR, r ≈ 0,68 m; nghi vấn, chưa xác nhận E6. | cho_duyet |
 
-Nguồn hiện tại: kiểm tra sơ bộ snapshot L2, chưa có audit_log_r1.csv tổng hợp và script_report.md. Chưa chứng minh lỗi lặp lại trên toàn nhóm. Cần bổ sung số liệu từ audit trước khi chốt CR.
+Nguồn ban đầu: kiểm tra sơ bộ snapshot L2. Bằng chứng audit mới và CR bổ sung xem phần cập nhật đầu file.
 
 ## 6. Đơn đổi yêu cầu của khách hàng — chờ Coach xác nhận
 
