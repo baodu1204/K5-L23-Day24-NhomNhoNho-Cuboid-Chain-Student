@@ -1,0 +1,5 @@
+lat,frame,finding_id,trang_thai,class,dist_m,ma_loi,muc,rule_id,bang_chung,nguoi_kiem,nguoi_phan_xu,ghi_chu
+L1,s01f05,F-L1-00,da_quet_khong_E5,,,,,R-NNN-07,"17 hộp trong 50 m; cụm chưa có hộp đều là dải phân cách x≈±6–7 m hoặc công trình cao 6,9 m ở x≈24",D,,quét BEV toàn frame ≤ 50 m
+L2,s01f08,F-L2-00,da_quet_khong_E5,,,,,R-NNN-07,"12 hộp; cụm ở x≈6,4 m là dải phân cách liên tục, không có xe chưa gán trong 30 m",D,,quét BEV toàn frame ≤ 50 m
+L3,s01f14,F-L3-01,cho_phan_xu,Car?,21.0,E5,nang,R-NNN-07,"cụm 196 điểm tại (9,6; -20,5), dài ≈3 m, rộng 1,5 m, cao 2,6 m, không có hộp; có thể là xe hoặc bụi cây",D,,cần mở camera trên máy C để xác minh
+L4,s01f21,F-L4-00,da_quet_khong_E5,,,,,R-NNN-07,"11 hộp; cụm x≈23–26 m cao 6,6 m là công trình/cây, không phải xe",D,,quét BEV toàn frame ≤ 50 m
