@@ -1,0 +1,14 @@
+round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi,ghi_chu,co_bi_script_co
+2,L3,s01f12,8546,Car,C,A,2,E3,chinh,co,T,"Hộp hẹp ngang (w=1.61 m < 1.70 m), chưa bao trọn gương xe; K1 nới w lên 1.85 m giữ nguyên đáy.",khong
+2,L3,s01f12,8547,Car,C,A,2,E3,chinh,co,T,"Hộp hẹp ngang (w=1.68 m < 1.70 m), sát thân chưa bao gương xe; K1 nới w lên 1.85 m.",khong
+2,L3,s01f12,8550,Car,C,A,2,E3,chinh,co,PL,"Hộp giữ từ pre-label hơi hẹp ngang (w=1.66 m < 1.70 m), dễ cắt gương; K1 nới w lên 1.85 m.",khong
+2,L3,s01f13,8556,Car,C,A,2,E3,chinh,co,T,"Hộp hẹp và thấp (w=1.63 m, h=1.24 m), chưa bao trọn gương và nóc xe; K1 nới w=1.85 m, h=1.45 m (giữ nguyên đáy z).",khong
+2,L3,s01f13,8560,Car,C,D,3,E3,chinh,co,T,"Hộp hẹp ngang (w=1.59 m < 1.70 m), chưa bao trọn gương xe; K2 nới w lên 1.85 m.",khong
+2,L3,s01f17,8602,Car,C,D,3,E3,chinh,co,T,"Hộp hẹp ngang (w=1.65 m < 1.70 m), chưa bao trọn gương xe; K2 nới w lên 1.85 m.",khong
+2,L3,s01f16,8616,Bus,C,D,3,E3,chinh,co,T,Hộp xe buýt hơi lỏng bề ngang (w=3.24 m > 3.10 m); K2 thu khít w về 3.05 m ôm sát thân xe.,khong
+2,L3,s01f17,8618,Bus,C,D,3,E3,chinh,co,T,Hộp xe buýt hơi lỏng bề ngang (w=3.24 m > 3.10 m); K2 thu khít w về 3.05 m ôm sát thân xe.,khong
+2,L1,s01f02,488,Pedestrian,A,C,2,E6,chinh,co,T,"C xác nhận hộp ma trên CVAT/ảnh LiDAR; K1 xóa hộp #488 tại (29.28, -10.72, -1.26), cách gốc khoảng 31.18 m.",khong
+2,L1,s01f02,489,Pedestrian,A,C,2,E6,chinh,co,T,"C xác nhận hộp ma trên CVAT/ảnh LiDAR; K1 xóa hộp #489 tại (29.24, -11.69, -1.24), cách gốc khoảng 31.49 m.",khong
+2,L1,s01f02,490,Pedestrian,A,C,2,E6,chinh,co,T,"C xác nhận hộp ma trên CVAT/ảnh LiDAR; K1 xóa hộp #490 tại (30.16, -12.48, -1.38), cách gốc khoảng 32.64 m.",khong
+2,L1,s01f02,491,Pedestrian,A,C,2,E6,chinh,co,T,"C xác nhận hộp ma trên CVAT/ảnh LiDAR; K1 xóa hộp #491 tại (29.73, -11.61, -1.32), cách gốc khoảng 31.92 m.",khong
+2,L1,s01f02,354,Car,A,C,2,E3,chinh,co,T,"C xác nhận sai kích thước trên CVAT/ảnh LiDAR; chiều cao tăng từ 1.401 m ở T lên 1.641 m ở K1 (khoảng 17.1%, vượt ngưỡng 15%).",khong
